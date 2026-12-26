@@ -16,8 +16,8 @@ Reference preview: https://d1qq7f8dtbo6ib.cloudfront.net/previews/fivestar-realt
 
 - The popup posts to `/accounts/api/realEstateContact.php`. Verify successful delivery and failure handling against the production endpoint; HTTP acceptance is not evidence of a qualified lead or signed instruction.
 - Preserve the approved design, service chooser, county and contact fields, and selected valuation purpose.
-- Remove the preview noindex directive only for the production page. Keep staging excluded from indexing.
-- Set the production canonical URL to https://fivestar.ie/real-estate/ and verify metadata and business structured data.
+- Keep previews private or serve them with the HTTP header `X-Robots-Tag: noindex, nofollow`. The client-side guard for other hostnames is a fallback for rendering crawlers. Do not copy the production HTML to a public preview without the header.
+- Verify that https://fivestar.ie/real-estate/ returns 200, no blocking HTTP or HTML robots directive, one self-canonical URL and the Service markup. Check Google Search Console live inspection after publishing.
 - Check asset paths when integrating into the existing website, mobile navigation, popup behaviour, keyboard access and tap-to-call links.
 - Check mobile performance, production indexing and completed-enquiry tracking.
 
@@ -25,7 +25,7 @@ Reference preview: https://d1qq7f8dtbo6ib.cloudfront.net/previews/fivestar-realt
 
 Initially created under shanegavin91. It can be transferred to Five-Star-International through GitHub repository Settings > General > Danger Zone > Transfer ownership, subject to organisation permissions. Update local remotes after transfer.
 
-The inherited `favicon.ico` reference should use the production site's favicon during integration; that file is not included in this handover.
+The favicon uses the main website’s existing root icon.
 
 ## Analytics repair
 
