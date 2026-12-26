@@ -520,7 +520,12 @@
       }
       opener = document.activeElement;
       showModal();
-      home();
+      var key = this.getAttribute('data-owner-service');
+      if (key === 'sell' || key === 'let') {
+        choose(key, this.getAttribute('data-owner-package') || '');
+      } else {
+        home();
+      }
       return false;
     };
   }
